@@ -1,0 +1,25 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "E", # pycodestyle errors
+    "W", # pycodestyle warnings
+    "F", # pyflakes
+    "I", # isort
+    "B", # flake8-bugbear
+    "C4", # flake8-comprehensions
+    "UP", # pyupgrade
+]
+ignore = [
+    "E501", # line too long, handled by line-length
+    "B008", # do not perform function calls in argument defaults
+    "C901", # too complex
+    "E402", # module level import not at top (alembic files)
+    "F403", # star imports (alembic files)
+    "F405", # undefined imports from star (alembic files)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "config"]
